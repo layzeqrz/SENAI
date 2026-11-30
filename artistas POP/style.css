@@ -1,0 +1,170 @@
+/* ==========================================================
+   Artistas Pop — v2 (complementa o Bootstrap 5)
+   Hero em tela cheia, legendas nos slides, nome gigante de
+   fundo em cada seção e uma cor para cada artista.
+   ========================================================== */
+@import url("https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Syne:wght@700;800&display=swap");
+
+:root {
+  --night: #0f0a1a;
+  --night-soft: #1a1228;
+  --pink: #ff2d8a;
+  --font-head: "Syne", system-ui, sans-serif;
+  --font-body: "Figtree", system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--night); font-family: var(--font-body); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
+
+/* ---------- Cabeçalho ---------- */
+header.bg-dark { background: var(--night) !important; padding: 0 !important; }
+header .navbar { padding: 1rem clamp(1rem, 4vw, 3rem); border-bottom: 1px solid rgba(255, 255, 255, .08); }
+.navbar .bi-music-note-beamed {
+  display: grid; place-items: center; width: 46px; height: 46px; margin-right: 1.8rem;
+  border-radius: 14px; background: var(--pink); color: #fff; font-size: 24px !important;
+}
+.navbar .nav-link {
+  font-weight: 600; padding: .5rem 1rem; border-bottom: 2px solid transparent;
+  transition: border-color .2s;
+}
+.navbar .nav-link:hover, .navbar .nav-link.active { border-bottom-color: var(--pink); }
+.navbar-toggler { border-color: rgba(255, 255, 255, .35); }
+.navbar-toggler-icon { filter: invert(1); }
+
+.dropdown-menu {
+  --bs-dropdown-bg: var(--night-soft);
+  --bs-dropdown-border-color: rgba(255, 255, 255, .12);
+  --bs-dropdown-link-color: #fff;
+  --bs-dropdown-link-hover-color: #fff;
+  --bs-dropdown-link-hover-bg: var(--pink);
+  --bs-dropdown-divider-bg: rgba(255, 255, 255, .15);
+  --bs-dropdown-border-radius: 14px;
+  padding: .5rem;
+}
+.dropdown-item { border-radius: 8px; font-weight: 500; }
+
+.navbar .form-control {
+  background: var(--night-soft); border-color: rgba(255, 255, 255, .2); color: #fff;
+  border-radius: 999px; padding-left: 1.2rem;
+}
+.navbar .form-control::placeholder { color: rgba(255, 255, 255, .55); }
+.navbar .form-control:focus { border-color: var(--pink); box-shadow: 0 0 0 .2rem rgba(255, 45, 138, .25); }
+.navbar .btn-outline-light { border-radius: 999px; font-weight: 600; padding-inline: 1.3rem; }
+.navbar .btn-outline-light:hover { background: var(--pink); border-color: var(--pink); color: #fff; }
+
+/* ---------- Carrossel (hero em tela cheia) ---------- */
+.carousel { margin: 0; border-radius: 0; box-shadow: none; }
+.carousel-item img { height: min(78vh, 680px) !important; object-position: center 25%; }
+.carousel-item::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to top, rgba(15, 10, 26, .9) 0%, rgba(15, 10, 26, .25) 45%, transparent 70%);
+}
+/* Legenda de cada slide */
+.carousel-item::before {
+  position: absolute; z-index: 2; left: clamp(1.2rem, 5vw, 4rem); bottom: clamp(1.5rem, 6vw, 4rem);
+  max-width: 85%; color: #fff; white-space: pre-line;
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(2.2rem, 7vw, 5.5rem);
+  line-height: 1; letter-spacing: -.03em; text-shadow: 0 4px 30px rgba(0, 0, 0, .4);
+}
+.carousel-item:nth-child(1)::before { content: "Ariana Grande"; }
+.carousel-item:nth-child(2)::before { content: "Rihanna"; }
+.carousel-item:nth-child(3)::before { content: "Dua Lipa"; }
+.carousel-item:nth-child(4)::before { content: "Shakira"; }
+
+.carousel-control-prev, .carousel-control-next { width: auto; padding: 0 1.2rem; opacity: 1; }
+.carousel-control-prev-icon, .carousel-control-next-icon {
+  width: 48px; height: 48px; border-radius: 50%; background-color: rgba(15, 10, 26, .55);
+  background-size: 40%; backdrop-filter: blur(6px); transition: background-color .2s;
+}
+.carousel-control-prev:hover .carousel-control-prev-icon,
+.carousel-control-next:hover .carousel-control-next-icon { background-color: var(--pink); }
+
+/* ---------- Seções dos artistas ---------- */
+main section { overflow: hidden; }
+main section .row { min-height: 480px; }
+
+main section [class*="col-md-8"] {
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: clamp(2.2rem, 7vw, 6rem) !important;
+}
+main section [class*="col-md-8"] > * { position: relative; z-index: 1; }
+
+/* Nome gigante ao fundo */
+main section [class*="col-md-8"]::before {
+  position: absolute; right: -2%; bottom: -6%; z-index: 0;
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(7rem, 20vw, 17rem);
+  line-height: .8; letter-spacing: -.05em; white-space: nowrap;
+  color: currentColor; opacity: .08; pointer-events: none;
+}
+#s1 [class*="col-md-8"]::before { content: "Ariana"; }
+#s2 [class*="col-md-8"]::before { content: "Rihanna"; }
+#s3 [class*="col-md-8"]::before { content: "Dua"; }
+#s4 [class*="col-md-8"]::before { content: "Shakira"; }
+
+main h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2.8rem, 6.5vw, 5.8rem); line-height: .95; letter-spacing: -.04em;
+  margin-bottom: 1.4rem; text-align: left !important;
+}
+main h1::after { content: ""; display: block; width: 72px; height: 6px; margin-top: 1.2rem; border-radius: 6px; background: currentColor; opacity: .85; }
+main p { font-size: 1.2rem; line-height: 1.75; max-width: 50ch; }
+main .btn {
+  align-self: flex-start; margin-top: 1rem; padding: .9rem 2.2rem; border-radius: 999px;
+  font-family: var(--font-body); font-weight: 700; border-width: 2px;
+  transition: transform .2s, background-color .2s, border-color .2s;
+}
+main .btn:hover { transform: translateY(-3px); }
+
+/* Coluna da imagem */
+main section [class*="col-md-4"] { position: relative; overflow: hidden; min-height: 360px; }
+main section [class*="col-md-4"] img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: center 20%;
+  transition: transform .6s ease;
+}
+main section:hover [class*="col-md-4"] img { transform: scale(1.04); }
+
+/* ---------- Cor de cada artista ---------- */
+/* Ariana Grande: lavanda */
+#s1 { --bs-primary-rgb: 107, 63, 209; --bs-danger-rgb: 233, 222, 250; }
+#s1 [class*="col-md-8"] { color: #2a1650; }
+#s1 .btn { --bs-btn-bg: #6b3fd1; --bs-btn-border-color: #6b3fd1; --bs-btn-color: #fff;
+           --bs-btn-hover-bg: #5630b0; --bs-btn-hover-border-color: #5630b0; --bs-btn-hover-color: #fff; }
+/* Rihanna: vermelho e dourado */
+#s2 { --bs-warning-rgb: 245, 185, 66; --bs-success-rgb: 155, 18, 48; }
+#s2 [class*="col-md-8"] { color: #fff4ea; }
+#s2 .btn { --bs-btn-bg: #f5b942; --bs-btn-border-color: #f5b942; --bs-btn-color: #2b0a12;
+           --bs-btn-hover-bg: #ffcd6b; --bs-btn-hover-border-color: #ffcd6b; --bs-btn-hover-color: #2b0a12; }
+/* Dua Lipa: rosa e azul elétrico */
+#s3 { --bs-info-rgb: 41, 98, 255; --bs-light-rgb: 255, 240, 247; }
+#s3 [class*="col-md-8"] { color: #2b0a1e; }
+#s3 .btn { --bs-btn-bg: #ff2d8a; --bs-btn-border-color: #ff2d8a; --bs-btn-color: #fff;
+           --bs-btn-hover-bg: #e01877; --bs-btn-hover-border-color: #e01877; --bs-btn-hover-color: #fff; }
+/* Shakira: verde-água e amarelo */
+#s4 { --bs-secondary-rgb: 14, 124, 123; --bs-dark-rgb: 7, 56, 56; }
+#s4 [class*="col-md-8"] { color: #f2fffd !important; }
+#s4 .btn { --bs-btn-bg: #ffd166; --bs-btn-border-color: #ffd166; --bs-btn-color: #0b3a3a;
+           --bs-btn-hover-bg: #ffe08f; --bs-btn-hover-border-color: #ffe08f; --bs-btn-hover-color: #0b3a3a; }
+
+/* ---------- Rodapé ---------- */
+footer.bg-dark {
+  background: var(--night) !important; color: rgba(255, 255, 255, .7) !important;
+  padding: 2.5rem 1rem !important; font-size: .95rem; border-top: 4px solid var(--pink);
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 767.98px) {
+  header .navbar { padding: .8rem 1rem; }
+  .carousel-item img { height: 62vh !important; }
+  main section .row { min-height: 0; }
+  main section [class*="col-md-4"] { min-height: 0; height: 340px; }
+  #s2 .row, #s4 .row { flex-direction: column-reverse; }
+  main .btn { width: 100%; align-self: stretch; }
+  main section [class*="col-md-8"]::before { font-size: 8rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+}
