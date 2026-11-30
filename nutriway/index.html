@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NutriWay: receitas saudáveis, hábitos equilibrados e bem-estar.">
+  <title>NutriWay | Seu caminho para o bem-estar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#inicio"><span class="brand-mark">N</span> nutri<span>way</span></a>
+    <nav>
+      <a href="#receitas">Receitas</a><a href="#progresso">Meu progresso</a>
+      <a href="#agua">Hidratação</a><a href="#loja">Loja fitness</a>
+    </nav>
+    <div class="header-actions">
+      <button class="btn btn-outline" id="openLogin">Entrar</button>
+      <button class="btn btn-green" id="openSignup">Criar conta</button>
+    </div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="dot"></span> SEU BEM-ESTAR COMEÇA AQUI</span>
+        <h1>Pequenas escolhas.<br><em>Grandes mudanças.</em></h1>
+        <p>Receitas deliciosas, hábitos saudáveis e acompanhamento da sua evolução em um só lugar. Seu caminho para uma vida mais equilibrada começa hoje.</p>
+        <div class="hero-buttons">
+          <a class="btn btn-green btn-large" href="#receitas">Explorar receitas <span>↗</span></a>
+          <a class="text-link" href="#progresso">Acompanhar meu progresso →</a>
+        </div>
+        <div class="hero-proof"><div class="avatar-stack"><i>🥑</i><i>🥗</i><i>🍓</i></div><span><strong>Seu ritmo, sua jornada.</strong><br>Um hábito saudável de cada vez.</span></div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-image"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1000&q=85" alt="Bowl colorido com alimentos frescos"></div>
+        <div class="floating-card card-top"><span class="float-icon">🌱</span><span><b>Vida equilibrada</b><small>Comece no seu tempo</small></span></div>
+        <div class="floating-card card-bottom"><span class="water-icon">💧</span><span><b>Hidratação diária</b><small>Um copo de cada vez</small></span></div>
+        <div class="leaf-decoration">✳</div>
+      </div>
+    </section>
+
+    <section class="intro-strip">
+      <div><strong>01</strong><span>Alimente-se bem</span></div><div><strong>02</strong><span>Acompanhe hábitos</span></div><div><strong>03</strong><span>Cuide de você</span></div>
+    </section>
+
+    <section class="section recipes-section" id="receitas">
+      <div class="section-heading">
+        <div><span class="eyebrow">COZINHA NUTRIWAY</span><h2>Comer bem pode ser <em>uma delícia.</em></h2><p>Descubra opções práticas e saborosas para o seu dia a dia.</p></div>
+        <a class="text-link" href="#receitas">Ver todas as receitas ↓</a>
+      </div>
+      <div class="recipe-tools"><div class="search-box"><span>⌕</span><input id="recipeSearch" type="search" placeholder="Buscar receita..."></div>
+        <div class="filters"><button class="filter active" data-filter="Todas">Todas</button><button class="filter" data-filter="Café da manhã">Café da manhã</button><button class="filter" data-filter="Almoço">Almoço</button><button class="filter" data-filter="Lanche">Lanche</button></div>
+      </div>
+      <div class="recipe-grid" id="recipeGrid"></div>
+    </section>
+
+    <section class="tracker-section" id="progresso">
+      <div class="section-heading">
+        <div><span class="eyebrow">SUA JORNADA</span><h2>Progresso com <em>leveza.</em></h2><p>Registre seus dados ao longo do tempo e observe sua evolução sem pressa e sem cobranças.</p></div>
+      </div>
+      <div class="tracker-grid">
+        <article class="panel weight-panel">
+          <div class="panel-head"><div><span class="panel-kicker">ACOMPANHAMENTO</span><h3>Meu histórico de peso</h3></div><span class="panel-icon">↗</span></div>
+          <form id="weightForm" class="inline-form"><label class="sr-only" for="weightInput">Peso em kg</label><input id="weightInput" type="number" min="1" max="500" step="0.1" placeholder="Peso em kg" required><button class="btn btn-green" type="submit">Salvar registro</button></form>
+          <div class="chart-wrap"><canvas id="weightChart" aria-label="Gráfico do histórico de peso"></canvas><p id="chartEmpty" class="empty-note">Adicione seu primeiro registro para visualizar o gráfico.</p></div>
+          <div class="history-line"><span>Seus registros ficam salvos neste dispositivo.</span><button class="small-link" id="clearWeight">Limpar histórico</button></div>
+        </article>
+        <article class="panel water-panel" id="agua">
+          <div class="panel-head"><div><span class="panel-kicker">HÁBITO DO DIA</span><h3>Meu consumo de água</h3></div><span class="panel-icon">💧</span></div>
+          <p class="muted">Defina uma meta e registre os copos que beber ao longo do dia.</p>
+          <div class="water-progress"><div class="water-number"><strong id="waterTotal">0</strong><span> / <b id="waterGoalLabel">2000</b> ml</span></div><div class="progress-track"><div id="waterBar"></div></div><p id="waterMessage">Cada copo conta. Você consegue!</p></div>
+          <form id="goalForm" class="goal-form"><label for="waterGoal">Meta diária (ml)</label><div><input id="waterGoal" type="number" min="250" max="10000" step="250" value="2000"><button class="btn btn-outline" type="submit">Atualizar</button></div></form>
+          <div class="water-actions"><button class="btn btn-green" id="addWater">+ Adicionar 250 ml</button><button class="btn btn-soft" id="removeWater">− Remover 250 ml</button></div>
+          <p class="history-line">O registro diário é salvo neste dispositivo. A meta de hidratação é pessoal; ajuste conforme sua necessidade.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="shop-section" id="loja">
+      <div class="shop-copy"><span class="eyebrow">NUTRIWAY STORE</span><h2>Movimente-se.<br><em>Sinta-se bem.</em></h2><p>Encontre peças fitness para acompanhar você nos seus momentos de movimento e autocuidado.</p><a class="btn btn-green btn-large" href="https://www.google.com/search?q=roupas+fitness" target="_blank" rel="noopener">Explorar coleção ↗</a><small></small></div>
+      <div class="shop-images"><img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=800&q=85" alt="Pessoa praticando exercício"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=800&q=85" alt="Academia e equipamentos"></div>
+    </section>
+
+    <section class="closing-cta"><span class="eyebrow">UM PASSO DE CADA VEZ</span><h2>O seu melhor hábito é <em>começar.</em></h2><p>Crie sua conta demonstrativa e organize sua jornada NutriWay.</p><button class="btn btn-dark btn-large" id="ctaSignup">Quero começar ↗</button></section>
+  </main>
+
+  <footer><a class="brand" href="#inicio"><span class="brand-mark">N</span> nutri<span>way</span></a><p>Bem-estar que cabe na sua rotina.</p><span>© 2026 NutriWay.</span></footer>
+
+  <div class="modal-backdrop" id="authModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="closeModal" aria-label="Fechar">×</button>
+      <a class="brand modal-brand" href="#inicio"><span class="brand-mark">N</span> nutri<span>way</span></a>
+      <span class="eyebrow">BEM-VINDA(O) À NUTRIWAY</span><h2 id="modalTitle">Sua jornada começa aqui.</h2>
+      <div class="auth-tabs"><button class="auth-tab active" data-mode="login">Entrar</button><button class="auth-tab" data-mode="signup">Criar conta</button></div>
+      <form id="authForm">
+        <label for="authName" id="nameLabel" hidden>Nome</label><input id="authName" placeholder="Seu nome" hidden>
+        <label for="authEmail">E-mail</label><input id="authEmail" type="email" placeholder="voce@email.com" required>
+        <label for="authPassword">Senha</label><input id="authPassword" type="password" placeholder="Mínimo de 6 caracteres" minlength="6" required>
+        <button class="btn btn-green btn-full" type="submit" id="authSubmit">Entrar</button>
+      </form>
+      <p class="modal-note"></p>
+      <p id="authFeedback" class="feedback" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="recipeModal" aria-hidden="true"><div class="modal recipe-modal" role="dialog" aria-modal="true"><button class="modal-close" id="closeRecipe">×</button><div id="recipeDetail"></div></div></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js"></script>
+</body>
+</html>
