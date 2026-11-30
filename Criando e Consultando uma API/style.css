@@ -1,0 +1,45 @@
+
+body {
+    font-family: sans-serif;
+    padding: 20px;
+    max-width: 500px;
+    margin: auto;
+}
+form {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+input {
+    padding: 8px;
+    flex: 1;
+}
+button {
+    padding: 8px 12px;
+    cursor: pointer;
+}
+ul {
+    list-style: none;
+    padding: 0;
+}
+li {
+    background: #eee;
+    margin: 5px 0;
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 4px;
+}
+.btn-del {
+    background: #ff4d4d;
+    color: white;
+    border: none;
+    border-radius: 3px;
+}
+.btn-edit {
+    background: #4d88ff;
+    color: white;
+    border: none;
+    border-radius: 3px;
+}
